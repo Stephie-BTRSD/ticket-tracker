@@ -1,0 +1,37 @@
+<div class="dashboard-container">
+  <nav class="sidebar">
+    <div class="sidebar-header">
+      <h3>Cooperative Platform</h3>
+    </div>
+
+    <div class="user-info">
+      <p class="username">{{ username }}</p>
+      <p class="role">{{ userRole }}</p>
+    </div>
+
+    <ul class="nav-menu">
+      <li routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <span>📊 Dashboard</span>
+      </li>
+      <li routerLink="/dashboard/farmers" routerLinkActive="active">
+        <span>👨‍🌾 Farmers</span>
+      </li>
+      <li *ngIf="userRole === 'ADMIN'" routerLink="/dashboard/cooperatives" routerLinkActive="active">
+        <span>🏢 Cooperatives</span>
+      </li>
+      <li *ngIf="userRole === 'ADMIN'" routerLink="/dashboard/statistics" routerLinkActive="active">
+        <span>📈 Statistics</span>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <button class="logout-btn" (click)="logout()">
+        🚪 Logout
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

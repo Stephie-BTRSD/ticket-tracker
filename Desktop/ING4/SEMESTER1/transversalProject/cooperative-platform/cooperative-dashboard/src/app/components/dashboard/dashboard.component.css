@@ -1,0 +1,94 @@
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: #2c3e50;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100vh;
+}
+
+.sidebar-header {
+  padding: 20px;
+  background: #1a252f;
+  text-align: center;
+}
+
+.sidebar-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.user-info {
+  padding: 20px;
+  background: #34495e;
+  border-bottom: 1px solid #1a252f;
+}
+
+.user-info .username {
+  margin: 0 0 5px 0;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.user-info .role {
+  margin: 0;
+  font-size: 12px;
+  color: #bdc3c7;
+  text-transform: uppercase;
+}
+
+.nav-menu {
+  flex: 1;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-menu li {
+  padding: 15px 20px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.nav-menu li:hover {
+  background: #34495e;
+}
+
+.nav-menu li.active {
+  background: #667eea;
+  border-left: 4px solid #fff;
+}
+
+.sidebar-footer {
+  padding: 20px;
+  border-top: 1px solid #1a252f;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 10px;
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.logout-btn:hover {
+  background: #c0392b;
+}
+
+.main-content {
+  margin-left: 250px;
+  flex: 1;
+  padding: 20px;
+  background: #ecf0f1;
+  min-height: 100vh;
+}

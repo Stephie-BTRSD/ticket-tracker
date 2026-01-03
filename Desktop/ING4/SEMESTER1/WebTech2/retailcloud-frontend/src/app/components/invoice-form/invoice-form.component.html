@@ -1,0 +1,94 @@
+<div class="container">
+  <div class="header">
+    <h1>🏪 RetailCloud</h1>
+    <p>Automated Billing System</p>
+    <p class="team">Team: Bilogui & Fotsing</p>
+  </div>
+
+  <div class="card">
+    <h2>Create Invoice</h2>
+
+    <!-- Amount Input -->
+    <div class="form-group">
+      <label for="amount">Amount (CFA Francs)</label>
+      <input 
+        type="number" 
+        id="amount" 
+        [(ngModel)]="amount"
+        placeholder="Enter amount"
+        min="0"
+        step="1000"
+      />
+    </div>
+
+    <!-- Loyal Customer Checkbox -->
+    <div class="checkbox-group">
+      <input 
+        type="checkbox" 
+        id="loyal" 
+        [(ngModel)]="isLoyalCustomer"
+      />
+      <label for="loyal">
+        Loyal Customer <span class="badge">10% OFF</span>
+      </label>
+    </div>
+
+    <!-- Buttons -->
+    <div class="buttons">
+      <button 
+        class="btn-primary" 
+        (click)="calculateInvoice()"
+        [disabled]="loading || amount <= 0"
+      >
+        {{ loading ? 'Calculating...' : '💰 Calculate Invoice' }}
+      </button>
+      <button class="btn-secondary" (click)="reset()">🔄 Reset</button>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="error" class="error">
+      <strong>❌ Error:</strong> {{ error }}
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Calculating your invoice...</p>
+    </div>
+
+    <!-- Result -->
+    <div *ngIf="response && !loading" class="result">
+      <h3>✅ Invoice Calculated!</h3>
+      
+      <div class="result-grid">
+        <div class="result-item">
+          <span class="label">Original Amount</span>
+          <span class="value">{{ formatCurrency(response.originalAmount) }}</span>
+        </div>
+        
+        <div class="result-item">
+          <span class="label">VAT (19.25%)</span>
+          <span class="value green">+{{ formatCurrency(response.vatAmount) }}</span>
+        </div>
+        
+        <div *ngIf="response.discountAmount > 0" class="result-item">
+          <span class="label">Discount (10%)</span>
+          <span class="value red">-{{ formatCurrency(response.discountAmount) }}</span>
+        </div>
+      </div>
+
+      <div class="total">
+        <span class="label">TOTAL AMOUNT</span>
+        <span class="value">{{ formatCurrency(response.totalAmount) }}</span>
+      </div>
+
+      <div *ngIf="response.freeShipping" class="shipping">
+        🚚 Eligible for FREE SHIPPING!
+      </div>
+
+      <div class="message">
+        {{ response.message }}
+      </div>
+    </div>
+  </div>
+</div>

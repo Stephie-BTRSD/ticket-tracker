@@ -1,0 +1,67 @@
+<div class="farmer-form-container">
+  <div class="form-card">
+    <h2>{{ isEditMode ? 'Edit Farmer' : 'Add New Farmer' }}</h2>
+
+    <form [formGroup]="farmerForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="fullName">Full Name *</label>
+        <input
+          id="fullName"
+          type="text"
+          formControlName="fullName"
+          placeholder="Enter farmer's full name"
+        />
+        <div *ngIf="farmerForm.get('fullName')?.invalid && farmerForm.get('fullName')?.touched"
+             class="field-error">
+          Full name is required
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="phoneNumber">Phone Number *</label>
+        <input
+          id="phoneNumber"
+          type="tel"
+          formControlName="phoneNumber"
+          placeholder="Enter phone number"
+        />
+        <div *ngIf="farmerForm.get('phoneNumber')?.invalid && farmerForm.get('phoneNumber')?.touched"
+             class="field-error">
+          Valid phone number is required (minimum 9 digits)
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="location">Location *</label>
+        <input
+          id="location"
+          type="text"
+          formControlName="location"
+          placeholder="Enter location/region"
+        />
+        <div *ngIf="farmerForm.get('location')?.invalid && farmerForm.get('location')?.touched"
+             class="field-error">
+          Location is required
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="language">Preferred Language *</label>
+        <select id="language" formControlName="language">
+          <option *ngFor="let lang of languages" [value]="lang">{{ lang }}</option>
+        </select>
+      </div>
+
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="cancel()">Cancel</button>
+        <button type="submit" class="btn-submit" [disabled]="!farmerForm.valid || loading">
+          {{ loading ? 'Saving...' : (isEditMode ? 'Update Farmer' : 'Create Farmer') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
